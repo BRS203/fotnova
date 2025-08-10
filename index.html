@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- SEO podstawowe -->
+  <title>Studio FotoNova – Fotograf, który łapie emocje (Portfolio & Kontakt)</title>
+  <meta name="description" content="Studio FotoNova – nowoczesne portfolio fotografa: galerie z lightboxem, opinie klientów i szybki kontakt. Sesje ślubne, portrety, eventy. Umów konsultację w 2 kliknięcia." />
+  <link rel="canonical" href="https://twojadomena.pl/" /> <!-- // TODO: podmień na swoją domenę -->
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Studio FotoNova – Fotograf, który łapie emocje" />
+  <meta property="og:description" content="Galerie z lightboxem, opinie, cennik i szybki kontakt. Umów konsultację online." />
+  <meta property="og:image" content="fotonova-og.jpg" /> <!-- // TODO: wgraj obrazek OG -->
+  <meta property="og:locale" content="pl_PL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Studio FotoNova – Fotograf, który łapie emocje" />
+  <meta name="twitter:description" content="Portfolio, galerie i kontakt w jednym miejscu." />
+  <meta name="twitter:image" content="fotonova-og.jpg" /> <!-- // TODO -->
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" /> <!-- // TODO: favicon -->
+
+  <!-- Google Fonts (z preconnect + display=swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Tailwind config: użyjemy zmiennych dla brandu */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9', /* primary */
+              600: '#0284c7',
+              700: '#0369a1'
+            },
+            base: {
+              900: '#111827', /* tło dark */
+              50: '#f8fafc'   /* tło light */
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'Arial', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Wstępne ustawienie motywu, aby uniknąć FOUC -->
+  <script>
+    (function(){
+      const user = localStorage.getItem('theme');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (user === 'dark' || (!user && systemDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* Krytyczne, lekkie style */
+    :root { color-scheme: light dark; }
+    html, body { height: 100%; }
+    .fade-in { opacity: 0; transform: translateY(12px); }
+    .fade-in.appear { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+    .nav-link.active { color: rgb(14 165 233); }
+    .btn { @apply inline-flex items-center justify-center rounded-lg px-5 py-3 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2; }
+    .btn-primary { @apply bg-brand-500 text-white hover:bg-brand-600 focus-visible:ring-brand-500; }
+    .btn-secondary { @apply border border-brand-500 text-brand-600 hover:bg-brand-50 dark:hover:bg-white/10 focus-visible:ring-brand-500; }
+    .shadow-soft { box-shadow: 0 8px 24px rgba(2, 132, 199, .15); }
+    /* Minimalna wysokość hero, by trzymać CLS nisko */
+    .hero-min { min-height: clamp(520px, 70vh, 860px); }
+    /* Lightbox <dialog> poprawki */
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { transition: none !important; }
+    }
+  </style>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Studio FotoNova",
+    "image": ["gallery/hero-1.jpg","gallery/hero-2.jpg"],
+    "url": "https://twojadomena.pl",
+    "telephone": "+48 786 514 564",
+    "email": "kontakt@fotonova.pl",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ul. Przykładowa 1",
+      "addressLocality": "Bydgoszcz",
+      "postalCode": "85-000",
+      "addressCountry": "PL"
+    },
+    "priceRange": "PLN",
+    "areaServed": "Polska",
+    "sameAs": [
+      "https://instagram.com/fotonova", 
+      "https://facebook.com/fotonova"
+    ]
+  }
+  </script>
+
+  <!-- TODO: GA/Tag Manager – wklej snippet tutaj -->
+</head>
+<body class="bg-base-50 text-slate-800 dark:bg-base-900 dark:text-slate-100 selection:bg-brand-500/20">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-white/80 dark:bg-base-900/70 border-b border-slate-200/60 dark:border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex h-16 items-center justify-between">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3" aria-label="Strona główna">
+          <img src="fotonovalogo.png" alt="Logo Studio FotoNova" width="36" height="36" class="rounded-md" />
+          <!-- // TODO: podmień plik logo -->
+          <span class="font-display text-lg font-bold tracking-wide">Studio <span class="text-brand-500">FotoNova</span></span>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="sm:hidden p-2 rounded-md hover:bg-slate-100 dark:hover:bg-white/10" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <!-- Nav links -->
+        <nav class="hidden sm:flex items-center gap-5" aria-label="Główna nawigacja">
+          <a href="#home" class="nav-link text-sm hover:text-brand-600">Start</a>
+          <a href="#benefits" class="nav-link text-sm hover:text-brand-600">Korzyści</a>
+          <a href="#services" class="nav-link text-sm hover:text-brand-600">Oferta & Cennik</a>
+          <a href="#about" class="nav-link text-sm hover:text-brand-600">O mnie</a>
+          <a href="#process" class="nav-link text-sm hover:text-brand-600">Jak pracuję</a>
+          <a href="#portfolio" class="nav-link text-sm hover:text-brand-600">Portfolio</a>
+          <a href="#faq" class="nav-link text-sm hover:text-brand-600">FAQ</a>
+          <a href="#testimonials" class="nav-link text-sm hover:text-brand-600">Opinie</a>
+          <a href="#contact" class="btn btn-primary text-sm shadow-soft">Umów konsultację</a>
+          <button id="themeToggle" class="ml-1 p-2 rounded-md hover:bg-slate-100 dark:hover:bg-white/10" aria-label="Przełącz tryb jasny/ciemny">
+            <span id="iconSun" class="hidden" aria-hidden="true">🌞</span>
+            <span id="iconMoon" class="" aria-hidden="true">🌙</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+    <!-- Mobile nav -->
+    <nav id="mobileNav" class="sm:hidden hidden border-t border-slate-200/60 dark:border-white/10" aria-label="Menu mobilne">
+      <div class="px-4 py-3 grid grid-cols-2 gap-3">
+        <a href="#benefits" class="nav-link text-sm">Korzyści</a>
+        <a href="#services" class="nav-link text-sm">Oferta & Cennik</a>
+        <a href="#about" class="nav-link text-sm">O mnie</a>
+        <a href="#process" class="nav-link text-sm">Jak pracuję</a>
+        <a href="#portfolio" class="nav-link text-sm">Portfolio</a>
+        <a href="#faq" class="nav-link text-sm">FAQ</a>
+        <a href="#testimonials" class="nav-link text-sm">Opinie</a>
+        <a href="#contact" class="btn btn-primary text-sm">Umów konsultację</a>
+        <button id="themeToggleM" class="btn btn-secondary text-sm">Tryb jasny/ciemny</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO -->
+    <section class="hero-min relative overflow-hidden">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 h-full flex flex-col md:flex-row items-center gap-10">
+        <div class="w-full md:w-1/2 py-12 fade-in">
+          <h1 class="font-display text-4xl sm:text-5xl font-bold leading-tight">
+            Fotografia, która <span class="text-brand-500">opowiada historię</span>
+          </h1>
+          <h2 class="mt-3 text-lg text-slate-600 dark:text-slate-300">
+            Uchwycam emocje, nie tylko kadry. Profesjonalne sesje ślubne, portrety i eventy – bez stresu, z dopracowaną postprodukcją.
+          </h2>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#contact" class="btn btn-primary">Umów konsultację</a>
+            <a href="#portfolio" class="btn btn-secondary">Zobacz portfolio</a>
+          </div>
+          <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">*Terminy ograniczone – zapytaj o dostępność.</p>
+        </div>
+        <div class="w-full md:w-1/2 py-12 fade-in">
+          <img src="paramlodasesjazdjeciowa.png" alt="Przykładowa sesja – Para młoda w złotej godzinie"
+               width="960" height="720" class="rounded-2xl shadow-soft w-full h-auto object-cover"
+               decoding="async" />
+          <!-- // TODO: podmień zdjęcie hero (bez lazy, dla lepszego LCP) -->
+        </div>
+      </div>
+      <!-- tło -->
+      <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/60 to-transparent dark:from-brand-700/10"></div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-bold text-center mb-10 fade-in">Dlaczego <span class="text-brand-500">FotoNova</span>?</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10H4z" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="12" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M14 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3 class="font-semibold mb-1">Naturalne emocje</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Prowadzę sesję tak, byś czuł(a) się swobodnie – bez sztucznego pozowania.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <h3 class="font-semibold mb-1">Spójna estetyka</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Autorski styl obróbki – jasne, czyste kolory i ponadczasowy charakter.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3 class="font-semibold mb-1">Prosty proces</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Szybka wycena, jasna umowa, terminowa realizacja i wygodna galeria online.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3 class="font-semibold mb-1">Gwarancja satysfakcji</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Wybrane pakiety z możliwością wymiany ujęć i korektą kolorystyczną.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENNIK -->
+    <section id="services" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-bold text-center mb-10 fade-in">Oferta & Cennik</h2>
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+          <!-- Pakiet 1 -->
+          <article class="rounded-2xl border border-slate-200/70 dark:border-white/10 p-6 fade-in">
+            <h3 class="font-semibold text-lg mb-1">Mini Sesja</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Szybkie portrety / social media.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li>• 30 min zdjęć</li>
+              <li>• 8 ujęć po retuszu</li>
+              <li>• Galeria online</li>
+            </ul>
+            <div class="flex items-baseline justify-between">
+              <span class="text-2xl font-bold">349 zł</span> <!-- // TODO: ceny -->
+              <a href="#contact" class="btn btn-secondary">Zapytaj o termin</a>
+            </div>
+          </article>
+          <!-- Pakiet 2 (wyróżniony) -->
+          <article class="relative rounded-2xl border-2 border-brand-500 p-6 shadow-soft fade-in">
+            <span class="absolute -top-3 right-4 bg-brand-500 text-white text-xs font-semibold px-2 py-1 rounded">Najczęściej wybierany</span>
+            <h3 class="font-semibold text-lg mb-1">Sesja Standard</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Idealna na portret, parę lub rodzinę.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li>• 1–1.5 h zdjęć</li>
+              <li>• 20 ujęć po retuszu</li>
+              <li>• Wydruki 10×15 (5 szt.)</li>
+            </ul>
+            <div class="flex items-baseline justify-between">
+              <span class="text-2xl font-bold">699 zł</span>
+              <a href="#contact" class="btn btn-primary">Umów konsultację</a>
+            </div>
+          </article>
+          <!-- Pakiet 3 -->
+          <article class="rounded-2xl border border-slate-200/70 dark:border-white/10 p-6 fade-in">
+            <h3 class="font-semibold text-lg mb-1">Reportaż / Ślub</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Pełny dzień lub pół dnia – wycena indywidualna.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li>• 6–12 h pracy</li>
+              <li>• 200+ zdjęć po selekcji</li>
+              <li>• Album / fotoksiążka</li>
+            </ul>
+            <div class="flex items-baseline justify-between">
+              <span class="text-2xl font-bold">od 3000 zł</span>
+              <a href="#contact" class="btn btn-secondary">Zapytaj o ofertę</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- O MNIE + LICZNIK -->
+    <section id="about" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center">
+        <div class="fade-in">
+          <img src="pracazklientem.png" alt="Kulisy sesji – praca z klientem"
+               width="960" height="720" class="rounded-2xl w-full h-auto object-cover" loading="lazy" decoding="async" />
+          <!-- // TODO: podmień zdjęcie -->
+        </div>
+        <div class="fade-in">
+          <h2 class="font-display text-3xl font-bold mb-3">Cześć, tu <span class="text-brand-500">FotoNova</span> 👋</h2>
+          <p class="text-slate-600 dark:text-slate-300">Od lat fotografuję ludzi i wydarzenia. Najbardziej lubię moment, w którym uśmiech i światło spotykają się idealnie w kadrze. Działam w Bydgoszczy i okolicach, dojeżdżam w razie potrzeby.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="tel:+48786514564" class="btn btn-primary" aria-label="Zadzwoń do nas">Zadzwoń: +48 786&nbsp;514&nbsp;564</a>
+            <a href="https://wa.me/48786514564" class="btn btn-secondary" aria-label="Otwórz WhatsApp">WhatsApp</a>
+          </div>
+          <div class="mt-6 rounded-xl border border-slate-200/70 dark:border-white/10 p-5">
+            <p class="text-sm text-slate-500 dark:text-slate-400">Zaufali nam</p>
+            <p class="text-5xl font-extrabold text-brand-500 tracking-tight" id="trustedCount" aria-live="polite">0</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">klientów – dziękujemy!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCES -->
+    <section id="process" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-bold text-center mb-10 fade-in">Jak pracuję</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3 class="font-semibold mb-1">1. Rozmowa</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Krótki brief i dopasowanie stylu.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3l6 6-9 9H3v-6l9-9z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <h3 class="font-semibold mb-1">2. Sesja</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Spokojna atmosfera, naturalne kadry.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M8 12h8M6 18h12" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <h3 class="font-semibold mb-1">3. Postprodukcja</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Selekcja i retusz zgodny z briefem.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-slate-200/70 dark:border-white/10 fade-in">
+            <div class="mb-2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3 class="font-semibold mb-1">4. Dostawa</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Galeria online + wydruki/album.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / GALERIA -->
+    <section id="portfolio" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-bold text-center mb-10 fade-in">Portfolio</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Przykładowe kafelki: podmień src i alt; ważne width/height dla CLS -->
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="0" aria-label="Otwórz zdjęcie 1">
+            <img src="pierwszytaniec.png" alt="Sesja ślubna – taniec w plenerze" width="800" height="1066" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="1" aria-label="Otwórz zdjęcie 2">
+            <img src="okno.png" alt="Portret w świetle okna" width="800" height="1066" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="2" aria-label="Otwórz zdjęcie 3">
+            <img src="reportaz.png" alt="Reportaż – pierwszy taniec" width="800" height="800" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="3" aria-label="Otwórz zdjęcie 4">
+            <img src="spacer.png" alt="Sesja narzeczeńska – spacer o zachodzie słońca" width="800" height="533" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="4" aria-label="Otwórz zdjęcie 5">
+            <img src="portret.png" alt="Portret studyjny – look editorial" width="800" height="1000" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="5" aria-label="Otwórz zdjęcie 6">
+            <img src="urodziny.png" alt="Reportaż rodzinny – urodziny" width="800" height="533" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="6" aria-label="Otwórz zdjęcie 7">
+            <img src="detale.png" alt="Sesja ślubna – detale" width="800" height="1200" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="7" aria-label="Otwórz zdjęcie 8">
+            <img src="gory.png" alt="Plener – góry" width="800" height="533" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+          <button class="group relative rounded-xl overflow-hidden fade-in" data-gallery-index="8" aria-label="Otwórz zdjęcie 9">
+            <img src="kawiarnia.png" alt="Portret lifestyle – kawiarnia" width="800" height="1066" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Lightbox na <dialog> -->
+      <dialog id="lightbox" aria-label="Podgląd zdjęcia w powiększeniu" class="rounded-xl p-0 bg-white dark:bg-base-900 text-slate-900 dark:text-slate-100">
+        <div class="relative">
+          <img id="lightboxImg" src="" alt="" class="max-h-[85vh] w-full object-contain bg-black/80" />
+          <button id="btnClose" class="absolute top-3 right-3 p-2 rounded-md bg-black/60 text-white hover:bg-black/80" aria-label="Zamknij podgląd">✕</button>
+          <button id="btnPrev" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-md bg-black/60 text-white hover:bg-black/80" aria-label="Poprzednie zdjęcie">‹</button>
+          <button id="btnNext" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-md bg-black/60 text-white hover:bg-black/80" aria-label="Następne zdjęcie">›</button>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-bold text-center mb-8 fade-in">FAQ – najczęstsze pytania</h2>
+        <div class="space-y-3">
+          <details class="rounded-lg border border-slate-200/70 dark:border-white/10 p-4 fade-in"><summary class="font-semibold cursor-pointer">Ile trwa oddanie gotowych zdjęć?</summary><p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Zazwyczaj 7–14 dni w zależności od pakietu i sezonu.</p></details>
+          <details class="rounded-lg border border-slate-200/70 dark:border-white/10 p-4 fade-in"><summary class="font-semibold cursor-pointer">Czy pomagasz w pozowaniu?</summary><p class="mt-2 text-sm">Tak – prowadzę łagodnie, sugeruję ustawienie dłoni, sylwetki i spojrzenia.</p></details>
+          <details class="rounded-lg border border-slate-200/70 dark:border-white/10 p-4 fade-in"><summary class="font-semibold cursor-pointer">Czy dojeżdżasz poza Bydgoszcz?</summary><p class="mt-2 text-sm">Tak, dojazd rozliczamy indywidualnie (kilometrówka).</p></details>
+          <details class="rounded-lg border border-slate-200/70 dark:border-white/10 p-4 fade-in"><summary class="font-semibold cursor-pointer">Czy dostanę zdjęcia w wersji do druku?</summary><p class="mt-2 text-sm">Otrzymujesz pliki w wysokiej rozdzielczości oraz wersje do internetu.</p></details>
+          <details class="rounded-lg border border-slate-200/70 dark:border-white/10 p-4 fade-in"><summary class="font-semibold cursor-pointer">Czy mogę wybrać ujęcia do retuszu?</summary><p class="mt-2 text-sm">W pakietach Mini/Standard – tak, z dedykowanej galerii selekcyjnej.</p></details>
+          <details class="rounded-lg border border-slate-200/70 dark:border-white/10 p-4 fade-in"><summary class="font-semibold cursor-pointer">Jak rezerwuję termin?</summary><p class="mt-2 text-sm">Wystarczy wiadomość przez formularz lub WhatsApp. Potwierdzenie: zaliczka.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section id="testimonials" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-bold text-center mb-10 fade-in">Opinie klientów</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <blockquote class="rounded-xl border border-slate-200/70 dark:border-white/10 p-6 fade-in">
+            <p class="italic">„Zdjęcia pełne emocji. Współpraca bez stresu, a efekt <strong>WOW</strong>.”</p>
+            <cite class="block mt-3 text-sm text-slate-500 dark:text-slate-400">— Kasia & Michał</cite>
+          </blockquote>
+          <blockquote class="rounded-xl border border-slate-200/70 dark:border-white/10 p-6 fade-in">
+            <p class="italic">„Szybka selekcja, świetny retusz. Polecam każdemu kto ceni naturalność.”</p>
+            <cite class="block mt-3 text-sm text-slate-500 dark:text-slate-400">— Ola</cite>
+          </blockquote>
+          <blockquote class="rounded-xl border border-slate-200/70 dark:border-white/10 p-6 fade-in">
+            <p class="italic">„Profesjonalnie od briefu po album. Wrócimy na kolejną sesję rodziną.”</p>
+            <cite class="block mt-3 text-sm text-slate-500 dark:text-slate-400">— Bartek</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="contact" class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="grid lg:grid-cols-2 gap-10 items-start">
+          <div class="rounded-2xl border border-slate-200/70 dark:border-white/10 p-6 fade-in">
+            <h2 class="font-display text-3xl font-bold mb-4">Skontaktuj się</h2>
+            <p class="text-slate-600 dark:text-slate-300 mb-6">Odpowiadam zazwyczaj tego samego dnia roboczego.</p>
+            <form id="contactForm" class="space-y-4" novalidate>
+              <div>
+                <label for="name" class="block text-sm font-medium mb-1">Imię</label>
+                <input id="name" name="name" type="text" required class="w-full rounded-lg border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-white/5 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Twoje imię" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium mb-1">E-mail</label>
+                <input id="email" name="email" type="email" required class="w-full rounded-lg border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-white/5 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="np. imie@domena.pl" />
+              </div>
+              <div>
+                <label for="msg" class="block text-sm font-medium mb-1">Wiadomość</label>
+                <textarea id="msg" name="msg" rows="4" required class="w-full rounded-lg border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-white/5 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Napisz kilka słów o swojej sesji"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-full">Wyślij zapytanie</button>
+              <p id="formNote" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Wysyłając formularz wyrażasz zgodę na kontakt zwrotny. <!-- // TODO: polityka prywatności --></p>
+            </form>
+          </div>
+
+          <div class="space-y-4 fade-in">
+            <div class="rounded-2xl border border-slate-200/70 dark:border-white/10 p-6">
+              <h3 class="font-semibold mb-3">Dane kontaktowe</h3>
+              <ul class="space-y-2 text-sm">
+                <li>📞 <a class="underline hover:text-brand-600" href="tel:+48786514564">+48 786 514 564</a></li>
+                <li>💬 <a class="underline hover:text-brand-600" href="https://wa.me/48786514564">WhatsApp</a></li>
+                <li>✉️ <a class="underline hover:text-brand-600" href="mailto:kontakt@fotonova.pl?subject=Zapytanie%20o%20sesję">kontakt@fotonova.pl</a> <!-- // TODO: podmień e-mail --></li>
+                <li>📍 <a class="underline hover:text-brand-600" href="https://maps.google.com/?q=Bydgoszcz" target="_blank" rel="noopener">ul. Przykładowa 1, 85-000 Bydgoszcz</a> <!-- // TODO: adres --></li>
+                <li>🖼️ Fotografie: <a class="underline hover:text-brand-600" href="#portfolio">Zobacz portfolio</a></li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-slate-200/70 dark:border-white/10 p-6">
+              <h3 class="font-semibold mb-3">Social</h3>
+              <div class="flex flex-wrap gap-3 text-sm">
+                <a href="https://instagram.com/fotonova" class="btn btn-secondary">Instagram</a> <!-- // TODO -->
+                <a href="https://facebook.com/fotonova" class="btn btn-secondary">Facebook</a> <!-- // TODO -->
+                <a href="https://behance.net/fotonova" class="btn btn-secondary">Behance</a> <!-- // TODO -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STICKY MOBILNY: Zadzwoń/WhatsApp -->
+  <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 sm:hidden" aria-label="Szybki kontakt na urządzeniach mobilnych">
+    <a href="tel:+48786514564" class="rounded-full p-3 bg-brand-500 text-white shadow-lg hover:bg-brand-600" aria-label="Zadzwoń">
+      📞
+    </a>
+    <a href="https://wa.me/48786514564" class="rounded-full p-3 bg-emerald-500 text-white shadow-lg hover:bg-emerald-600" aria-label="WhatsApp">
+      💬
+    </a>
+  </div>
+
+  <!-- STOPKA -->
+  <footer class="mt-10 border-t border-slate-200/60 dark:border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-8 grid md:grid-cols-3 gap-6 items-start">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="fotonovalogo.png" alt="Logo Studio FotoNova" width="32" height="32" />
+          <span class="font-display font-semibold">Studio <span class="text-brand-500">FotoNova</span></span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">„Uchwycam emocje, nie tylko kadry.”</p>
+      </div>
+      <nav aria-label="Linki w stopce" class="text-sm">
+        <ul class="space-y-2">
+          <li><a class="hover:text-brand-600" href="#services">Oferta</a></li>
+          <li><a class="hover:text-brand-600" href="#portfolio">Portfolio</a></li>
+          <li><a class="hover:text-brand-600" href="#contact">Kontakt</a></li>
+          <li><a class="hover:text-brand-600" href="/privacy">Polityka prywatności</a> <!-- // TODO: utwórz podstronę --></li>
+          <li><a class="hover:text-brand-600" href="/terms">Regulamin</a> <!-- // TODO: utwórz podstronę --></li>
+        </ul>
+      </nav>
+      <div class="text-sm">
+        <p>CTA: <a href="#contact" class="underline hover:text-brand-600">Umów konsultację</a></p>
+        <p class="mt-2 opacity-80">© <span id="year"></span> Studio FotoNova. Wszelkie prawa zastrzeżone.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // IntersectionObserver: lazy animacje + aktywne linki nawigacji
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if (e.isIntersecting) e.target.classList.add('appear');
+      });
+    }, { rootMargin: "0px 0px -15% 0px", threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+    const links = [...document.querySelectorAll('.nav-link')];
+    const sections = ['home','benefits','services','about','process','portfolio','faq','testimonials','contact']
+      .map(id => document.getElementById(id) || document.querySelector(`#${id}`))
+      .filter(Boolean);
+
+    const highlight = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = entry.target.getAttribute('id');
+        const link = links.find(a => a.getAttribute('href') === `#${id}`);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach(a=>a.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: "-50% 0px -45% 0px", threshold: 0 });
+    sections.forEach(sec=>highlight.observe(sec));
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', ()=>{
+        const open = mobileNav.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>mobileNav.classList.add('hidden')));
+    }
+
+    // Dark mode toggle
+    function setTheme(mode){
+      if (mode === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', mode);
+      document.getElementById('iconSun')?.classList.toggle('hidden', mode !== 'light');
+      document.getElementById('iconMoon')?.classList.toggle('hidden', mode !== 'dark');
+    }
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleM = document.getElementById('themeToggleM');
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved ? saved : (prefersDark ? 'dark' : 'light'));
+    themeToggle?.addEventListener('click', ()=> setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+    themeToggleM?.addEventListener('click', ()=> setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+    // Licznik „Zaufali nam”
+    (function(){
+      const el = document.getElementById('trustedCount');
+      if (!el) return;
+      const target = 376; // TODO: podmień na realną liczbę
+      let val = 0;
+      const step = () => {
+        val += Math.ceil((target - val) / 10);
+        el.textContent = val;
+        if (val < target) requestAnimationFrame(step);
+      };
+      const onView = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+          if (en.isIntersecting){ step(); onView.disconnect(); }
+        });
+      }, {threshold: 0.3});
+      onView.observe(el);
+    })();
+
+    // Lightbox (lekki)
+    const galleryButtons = [...document.querySelectorAll('[data-gallery-index]')];
+    const images = [
+      {src:'gallery/p1.jpg', alt:'Sesja ślubna – taniec w plenerze'},
+      {src:'gallery/p2.jpg', alt:'Portret w świetle okna'},
+      {src:'gallery/p3.jpg', alt:'Reportaż – pierwszy taniec'},
+      {src:'gallery/p4.jpg', alt:'Sesja narzeczeńska – spacer o zachodzie słońca'},
+      {src:'gallery/p5.jpg', alt:'Portret studyjny – look editorial'},
+      {src:'gallery/p6.jpg', alt:'Reportaż rodzinny – urodziny'},
+      {src:'gallery/p7.jpg', alt:'Sesja ślubna – detale'},
+      {src:'gallery/p8.jpg', alt:'Plener – góry'},
+      {src:'gallery/p9.jpg', alt:'Portret lifestyle – kawiarnia'}
+    ];
+    const dlg = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnClose = document.getElementById('btnClose');
+    let current = 0;
+
+    function showLightbox(idx){
+      current = idx;
+      img.src = images[current].src;
+      img.alt = images[current].alt;
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open','');
+    }
+    function step(delta){
+      current = (current + delta + images.length) % images.length;
+      showLightbox(current);
+    }
+    galleryButtons.forEach(b=>{
+      b.addEventListener('click', ()=> showLightbox(parseInt(b.dataset.galleryIndex,10)));
+    });
+    btnPrev?.addEventListener('click', ()=> step(-1));
+    btnNext?.addEventListener('click', ()=> step(1));
+    btnClose?.addEventListener('click', ()=> dlg.close());
+    dlg?.addEventListener('click', (e)=> { if (e.target === dlg) dlg.close(); });
+    window.addEventListener('keydown', (e)=>{
+      if (!dlg.open) return;
+      if (e.key === 'Escape') dlg.close();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    // Formularz – prosty handler (mailto fallback)
+    document.getElementById('contactForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      if (!name || !email || !msg) return;
+      const to = 'kontakt@fotonova.pl'; // TODO: podmień na swój e-mail
+      const subject = encodeURIComponent('Zapytanie o sesję – Studio FotoNova');
+      const body = encodeURIComponent(`Imię: ${name}\nE-mail: ${email}\n\nWiadomość:\n${msg}`);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      const note = document.getElementById('formNote');
+      if (note){ note.textContent = 'Dziękujemy! Jeśli klient poczta się nie otworzyła, napisz bezpośrednio na: ' + to; }
+      e.target.reset();
+    });
+
+    // Rok w stopce
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
